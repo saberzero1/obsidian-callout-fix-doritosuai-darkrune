@@ -3,10 +3,10 @@
    Tema Obsidian escuro — paleta ROXO · MAGENTA · VIOLETA · ROSA · PRETO,
    com pegada de terminal (neon sutil, grafo com nebulosa).
    Estrutura inspirada no Royal Velvet (sistema de camadas por HSL).
-   por doritosuai · v1.1.1
+   por doritosuai · v1.1.2
    ----------------------------------------------------------------------------
    COMO USAR:
-   1. Selecione "Darksidian" em Configurações → Aparência → Tema.
+   1. Selecione "Darkrune" em Configurações → Aparência → Tema.
    2. Ajuste o PAINEL DE CONTROLE abaixo — cores e efeitos num lugar só.
    ============================================================================ */
 
@@ -144,6 +144,7 @@ body {
 	--titlebar-background:         var(--layer-0);
 	--titlebar-background-focused: var(--layer-0);
 	--tab-text-color-focused-active: var(--ds-roxo);
+	--caret-color:             var(--ds-magenta);
 	--checkbox-color:          var(--ds-magenta);
 	--checkbox-color-hover:    var(--ds-lilas);
 	--blockquote-border-color: var(--ds-roxo);
@@ -197,8 +198,8 @@ body {
 .theme-dark .cm-header,
 .theme-dark .HyperMD-header,
 .theme-dark .inline-title {
-	font-family: var(--ds-font-titulo) !important;
-	font-weight: var(--ds-peso-titulo) !important;
+	font-family: var(--ds-font-titulo);
+	font-weight: var(--ds-peso-titulo);
 	letter-spacing: 0.005em;
 }
 
@@ -239,11 +240,9 @@ body {
 .theme-dark a.internal-link { text-shadow: 0 0 3px rgba(199, 125, 255, 0.5); }
 .theme-dark a.external-link { text-shadow: 0 0 3px rgba(255, 79, 216, 0.5); }
 
-/* cursor piscando estilo terminal */
-.theme-dark .cm-cursor,
+/* cursor piscando estilo terminal (cor vem de --caret-color) */
 .theme-dark .cm-cursorLayer .cm-cursor-primary {
-	border-left-color: var(--ds-magenta) !important;
-	border-left-width: 2px !important;
+	border-left-width: 2px;
 	box-shadow: 0 0 5px var(--ds-magenta);
 	animation: ds-blink 1.05s steps(1) infinite;
 }
@@ -345,56 +344,25 @@ body {
 }
 
 /* ===========================================================================
-   REALCE DE SINTAXE — palavras-chave coloridas (só na família roxo→rosa)
-   Leitura (Prism .token) + edição (CodeMirror .cm-)
+   REALCE DE SINTAXE
+   O modo leitura (Prism) já usa as variáveis --code-* do mapeamento acima —
+   o Obsidian aplica sozinho. Aqui só reforçamos o modo de edição (CodeMirror).
    =========================================================================== */
-/* --- modo leitura (Prism) --- */
-.theme-dark .token.keyword,
-.theme-dark .token.rule,
-.theme-dark .token.important       { color: var(--code-keyword) !important; }
-.theme-dark .token.function,
-.theme-dark .token.class-name,
-.theme-dark .token.function-name    { color: var(--code-function) !important; }
-.theme-dark .token.string,
-.theme-dark .token.char,
-.theme-dark .token.attr-value,
-.theme-dark .token.regex            { color: var(--code-string) !important; }
-.theme-dark .token.number,
-.theme-dark .token.unit             { color: var(--code-value) !important; }
-.theme-dark .token.boolean,
-.theme-dark .token.constant,
-.theme-dark .token.symbol,
-.theme-dark .token.builtin          { color: var(--code-important) !important; }
-.theme-dark .token.property,
-.theme-dark .token.attr-name,
-.theme-dark .token.variable         { color: var(--code-property) !important; }
-.theme-dark .token.operator,
-.theme-dark .token.entity,
-.theme-dark .token.url              { color: var(--code-operator) !important; }
-.theme-dark .token.tag,
-.theme-dark .token.selector,
-.theme-dark .token.doctype          { color: var(--code-tag) !important; }
-.theme-dark .token.punctuation      { color: var(--code-punctuation) !important; }
-.theme-dark .token.comment,
-.theme-dark .token.prolog,
-.theme-dark .token.cdata            { color: var(--code-comment) !important; font-style: italic; }
-
-/* --- modo edição (CodeMirror) --- */
-.theme-dark .cm-keyword            { color: var(--code-keyword) !important; }
+.theme-dark .cm-keyword            { color: var(--code-keyword); }
 .theme-dark .cm-def,
-.theme-dark .cm-variable-2         { color: var(--code-function) !important; }
+.theme-dark .cm-variable-2         { color: var(--code-function); }
 .theme-dark .cm-string,
-.theme-dark .cm-string-2           { color: var(--code-string) !important; }
-.theme-dark .cm-number            { color: var(--code-value) !important; }
+.theme-dark .cm-string-2           { color: var(--code-string); }
+.theme-dark .cm-number             { color: var(--code-value); }
 .theme-dark .cm-atom,
-.theme-dark .cm-bool              { color: var(--code-important) !important; }
+.theme-dark .cm-bool               { color: var(--code-important); }
 .theme-dark .cm-property,
-.theme-dark .cm-attribute         { color: var(--code-property) !important; }
-.theme-dark .cm-operator          { color: var(--code-operator) !important; }
-.theme-dark .cm-tag              { color: var(--code-tag) !important; }
-.theme-dark .cm-comment          { color: var(--code-comment) !important; font-style: italic; }
+.theme-dark .cm-attribute          { color: var(--code-property); }
+.theme-dark .cm-operator           { color: var(--code-operator); }
+.theme-dark .cm-tag                { color: var(--code-tag); }
+.theme-dark .cm-comment            { color: var(--code-comment); font-style: italic; }
 .theme-dark .cm-meta,
-.theme-dark .cm-punctuation       { color: var(--code-punctuation) !important; }
+.theme-dark .cm-punctuation        { color: var(--code-punctuation); }
 
 /* ===========================================================================
    GRAFO — efeito NEON + NEBULOSA
@@ -442,14 +410,30 @@ body {
 	z-index: 0;
 	pointer-events: none;
 	background-image:
-		radial-gradient(1.6px 1.6px at 30px 40px,  rgba(224, 170, 255, 0.9), transparent),
-		radial-gradient(1.4px 1.4px at 120px 90px, rgba(182, 255, 58, 0.7),  transparent),
-		radial-gradient(1.8px 1.8px at 200px 160px, rgba(255, 95, 176, 0.8), transparent),
-		radial-gradient(1.2px 1.2px at 80px 210px, rgba(199, 125, 255, 0.8), transparent),
-		radial-gradient(2px 2px at 260px 60px,     rgba(255, 79, 216, 0.7),  transparent),
+		radial-gradient(1.6px 1.6px at 30px 40px,   rgba(224, 170, 255, 0.9), transparent),
+		radial-gradient(1.4px 1.4px at 120px 90px,  rgba(182, 255, 58, 0.7),  transparent),
+		radial-gradient(1.8px 1.8px at 200px 160px, rgba(255, 95, 176, 0.8),  transparent),
+		radial-gradient(1.2px 1.2px at 80px 210px,  rgba(199, 125, 255, 0.8), transparent),
+		radial-gradient(2px 2px at 260px 60px,      rgba(255, 79, 216, 0.7),  transparent),
 		radial-gradient(1.3px 1.3px at 160px 260px, rgba(224, 170, 255, 0.7), transparent),
-		radial-gradient(1.5px 1.5px at 20px 150px, rgba(169, 112, 255, 0.8), transparent),
-		radial-gradient(1.2px 1.2px at 230px 220px, rgba(182, 255, 58, 0.6), transparent);
+		radial-gradient(1.5px 1.5px at 20px 150px,  rgba(169, 112, 255, 0.8), transparent),
+		radial-gradient(1.2px 1.2px at 230px 220px, rgba(182, 255, 58, 0.6),  transparent),
+		radial-gradient(1.4px 1.4px at 60px 80px,   rgba(34, 211, 238, 0.7),  transparent),
+		radial-gradient(1.3px 1.3px at 140px 30px,  rgba(255, 95, 176, 0.7),  transparent),
+		radial-gradient(1.5px 1.5px at 290px 180px, rgba(199, 125, 255, 0.7), transparent),
+		radial-gradient(1.2px 1.2px at 100px 140px, rgba(224, 170, 255, 0.8), transparent),
+		radial-gradient(1.6px 1.6px at 180px 110px, rgba(182, 255, 58, 0.6),  transparent),
+		radial-gradient(1.3px 1.3px at 40px 275px,  rgba(255, 79, 216, 0.6),  transparent),
+		radial-gradient(1.4px 1.4px at 220px 40px,  rgba(169, 112, 255, 0.7), transparent),
+		radial-gradient(1.2px 1.2px at 270px 250px, rgba(224, 170, 255, 0.6), transparent),
+		radial-gradient(1.5px 1.5px at 10px 110px,  rgba(199, 125, 255, 0.7), transparent),
+		radial-gradient(1.3px 1.3px at 150px 190px, rgba(34, 211, 238, 0.6),  transparent),
+		radial-gradient(1.4px 1.4px at 90px 290px,  rgba(255, 95, 176, 0.7),  transparent),
+		radial-gradient(1.5px 1.5px at 250px 130px, rgba(182, 255, 58, 0.7),  transparent),
+		radial-gradient(1.2px 1.2px at 205px 240px, rgba(199, 125, 255, 0.6), transparent),
+		radial-gradient(1.3px 1.3px at 130px 230px, rgba(224, 170, 255, 0.7), transparent),
+		radial-gradient(1.4px 1.4px at 55px 190px,  rgba(169, 112, 255, 0.6), transparent),
+		radial-gradient(1.5px 1.5px at 280px 100px, rgba(255, 79, 216, 0.6),  transparent);
 	background-size: 300px 300px;
 	background-repeat: repeat;
 	opacity: 0.7;
@@ -489,13 +473,13 @@ body {
 .theme-dark .view-action,
 .theme-dark .workspace-tab-header-inner-icon,
 .theme-dark .titlebar-button {
-	color: var(--ds-verde-lima) !important;
+	color: var(--ds-verde-lima);
 }
 .theme-dark .clickable-icon:hover,
 .theme-dark .side-dock-ribbon-action:hover,
 .theme-dark .nav-action-button:hover,
 .theme-dark .view-action:hover {
-	color: #cfff7a !important;
+	color: var(--ds-verde-lima-cl);
 	background-color: rgba(182, 255, 58, 0.10);
 }
 /* garante o traço dos SVG na cor certa */
