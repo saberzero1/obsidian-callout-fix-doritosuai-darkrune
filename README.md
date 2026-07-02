@@ -1,8 +1,8 @@
-# Darksidian
+# Darkrune
 
 Tema escuro para o [Obsidian](https://obsidian.md) com paleta neon **roxo · magenta · violeta · rosa · preto**, verde lima nos detalhes e uma pegada de terminal.
 
-![Darksidian](screenshot.png)
+![Darkrune](screenshot.png)
 
 ## ✨ Destaques
 
@@ -17,11 +17,11 @@ Tema escuro para o [Obsidian](https://obsidian.md) com paleta neon **roxo · mag
 ## 📦 Instalação
 
 ### Pela loja (quando aprovado)
-Configurações → **Aparência** → **Gerenciar temas** → **Procurar** → busque por *Darksidian*.
+Configurações → **Aparência** → **Gerenciar temas** → **Procurar** → busque por *Darkrune*.
 
 ### Manual
 1. Baixe `theme.css` e `manifest.json`.
-2. Copie para `SEU_COFRE/.obsidian/themes/Darksidian/`.
+2. Copie para `SEU_COFRE/.obsidian/themes/Darkrune/`.
 3. Ative em Configurações → Aparência → Tema.
 
 ## 🎨 Personalização
