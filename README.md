@@ -52,6 +52,8 @@ Todo o visual é controlado por variáveis no **PAINEL DE CONTROLE** no topo do 
 | `--ds-glow` | intensidade do brilho neon (`none` desliga) |
 | `--ds-scanlines` | linhas de CRT (`0` desliga) |
 | `--ds-prompt` | prefixos `#` e `$` nos títulos |
+| `--ds-fundo-notas` | intensidade da nebulosa de fundo nas notas (`0` desliga) |
+| `--ds-nota-escurece` | camada preta por cima da nebulosa das notas |
 | `--ds-font-titulo` / `--ds-peso-titulo` | fonte e peso dos títulos |
 
 ## 🙏 Créditos
