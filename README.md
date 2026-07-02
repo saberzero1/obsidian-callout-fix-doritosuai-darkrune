@@ -2,6 +2,8 @@
 
 Tema escuro para o [Obsidian](https://obsidian.md) com paleta neon **roxo · magenta · violeta · rosa · preto**, verde lima nos detalhes e uma pegada de terminal.
 
+![Darksidian](screenshot.png)
+
 ## ✨ Destaques
 
 - **Paleta com hierarquia** — roxo/magenta/violeta dominam; verde lima nos detalhes (ícones, tags, grafo); rosa e ciano nos pequenos detalhes de escrita.
