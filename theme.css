@@ -272,11 +272,11 @@ body {
 	background-color: rgba(12, 10, 18, 0.55);
 	background-image: linear-gradient(
 		135deg,
-		rgba(var(--callout-color), 0.14),
-		rgba(var(--callout-color), 0.04) 55%,
+		color-mix(in srgb, var(--callout-color) 14%, transparent),
+		color-mix(in srgb, var(--callout-color) 4%, transparent) 55%,
 		transparent);
-	border: 1px solid rgba(var(--callout-color), 0.40);
-	border-left: 3px solid rgb(var(--callout-color));
+	border: 1px solid color-mix(in srgb, var(--callout-color) 40%, transparent);
+	border-left: 3px solid var(--callout-color);
 	border-radius: 8px;
 	backdrop-filter: blur(6px);
 	box-shadow:
@@ -285,26 +285,26 @@ body {
 }
 /* faixa do título com a cor do tipo */
 .theme-dark .callout-title {
-	background-color: rgba(var(--callout-color), 0.16);
+	background-color: color-mix(in srgb, var(--callout-color) 16%, transparent);
 	border-radius: 6px 6px 0 0;
 	margin: -2px -4px 6px;
 	padding: 6px 10px;
-	text-shadow: 0 0 3px rgba(var(--callout-color), 0.6);
+	text-shadow: 0 0 3px color-mix(in srgb, var(--callout-color) 60%, transparent);
 }
-.theme-dark .callout-title-inner { color: rgb(var(--callout-color)); font-weight: 700; }
+.theme-dark .callout-title-inner { color: var(--callout-color); font-weight: 700; }
 
 /* --- CORES POR TIPO (RGB da paleta) --- */
 /* PRINCIPAIS */
-.theme-dark .callout[data-callout="note"]        { --callout-color: 169, 112, 255; }  /* roxo */
+.theme-dark .callout[data-callout="note"]        { --callout-color: rgb(169, 112, 255); }  /* roxo */
 .theme-dark .callout[data-callout="abstract"],
 .theme-dark .callout[data-callout="summary"],
 .theme-dark .callout[data-callout="tldr"],
-.theme-dark .callout[data-callout="example"]     { --callout-color: 199, 125, 255; }  /* violeta */
-.theme-dark .callout[data-callout="info"]        { --callout-color: 139, 92, 246; }   /* indigo */
+.theme-dark .callout[data-callout="example"]     { --callout-color: rgb(199, 125, 255); }  /* violeta */
+.theme-dark .callout[data-callout="info"]        { --callout-color: rgb(139, 92, 246); }   /* indigo */
 .theme-dark .callout[data-callout="warning"],
 .theme-dark .callout[data-callout="caution"],
 .theme-dark .callout[data-callout="attention"],
-.theme-dark .callout[data-callout="bug"]         { --callout-color: 255, 79, 216; }   /* magenta */
+.theme-dark .callout[data-callout="bug"]         { --callout-color: rgb(255, 79, 216); }   /* magenta */
 /* DETALHE — verde lima */
 .theme-dark .callout[data-callout="tip"],
 .theme-dark .callout[data-callout="hint"],
@@ -312,7 +312,7 @@ body {
 .theme-dark .callout[data-callout="success"],
 .theme-dark .callout[data-callout="check"],
 .theme-dark .callout[data-callout="done"],
-.theme-dark .callout[data-callout="todo"]        { --callout-color: 182, 255, 58; }   /* verde lima */
+.theme-dark .callout[data-callout="todo"]        { --callout-color: rgb(182, 255, 58); }   /* verde lima */
 /* ESCRITA/ALERTA — rosa e ciano */
 .theme-dark .callout[data-callout="question"],
 .theme-dark .callout[data-callout="help"],
@@ -321,9 +321,9 @@ body {
 .theme-dark .callout[data-callout="fail"],
 .theme-dark .callout[data-callout="missing"],
 .theme-dark .callout[data-callout="danger"],
-.theme-dark .callout[data-callout="error"]       { --callout-color: 255, 95, 176; }   /* rosa */
+.theme-dark .callout[data-callout="error"]       { --callout-color: rgb(255, 95, 176); }   /* rosa */
 .theme-dark .callout[data-callout="quote"],
-.theme-dark .callout[data-callout="cite"]        { --callout-color: 224, 170, 255; }  /* lilás */
+.theme-dark .callout[data-callout="cite"]        { --callout-color: rgb(224, 170, 255); }  /* lilás */
 
 /* ===========================================================================
    BLOCOS DE CÓDIGO — janelinha de terminal com "botões"
